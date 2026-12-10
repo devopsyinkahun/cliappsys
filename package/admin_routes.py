@@ -45,3 +45,11 @@ def update_doc(id):
     db.session.commit()
     flash('The Specialty was created successfully', category='success')
     return redirect(url_for('admin_view', doctors=doctor, specialties=specialties)) 
+
+@demo.route('/admin/delete/<int:id>')
+def delete_doc(id):
+    doc_del = db.get_or_404(Doctor, id)
+
+    db.session.delete(doc_del)
+    db.session.commit()
+    return redirect('/admin/view')
