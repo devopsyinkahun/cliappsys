@@ -11,40 +11,33 @@ def admin_view():
     specialties = db.session.query(Specialty).all()
     return render_template('admin_view.html', doctors=doctors, specialties=specialties )
 
-@demo.route('/admin/update/')
-def admin_update():
-    return render_template('update.html')
-
-
-@demo.route('/admin_update/<int:id>', methods=['GET', 'POST'])
-def update_doc(id):
+@demo.route('/admin/update/<int:id>', methods=['GET', 'POST'])
+def admin_update(id):
     doctor = db.get_or_404(Doctor, id)
-    specialties = db.session.query(Specialty).all()
-
+    specialties = Specialty.query.all()
+    
     if request.method == 'POST':
-        fname = request.form.get('firstname')
-        lname = request.form.get('lastname')
-        email = request.form.get('email')
-        phone = request.form.get('phone')
-        spec_id = request.form.get('specs')
-        license_no = request.form.get('license')
+        doctor.first_name = request.form.get('firstname')
+        doctor.last_name = request.form.get('lastname')
+        doctor.email = request.form.get('email')
+        doctor.phone = request.form.get('phone')
+        doctor.spec_id = request.form.get('specs')
+        doctor.license_no = request.form.get('license')
+        doctor.availability = request.form.get('availability')
+
+        if not all([doctor.first_name, doctor.last_name, doctor.email, doctor.phone, doctor.spec_id, doctor.license_no]):
+            flash('All fields are required', category='danger')
+            return redirect(url_for('update.html', id=doctor.id))
         
+        db.session.commit()
+        flash('Doctor details updated successfully', category='success')
+        return redirect(url_for('admin_view.html', id=doctor.id))
 
-    if fname==''or lname==''or email=='' or phone=='' or spec_id=='' or license_no=='':
-        flash('All fields are required', category='danger')
-        return redirect(url_for('update.html', id=doctor.id))
+          
+    return render_template('update.html', doctor=doctor, specialties=specialties)
 
-    # u = Doctor(first_name=fname, last_name=lname, email=email, phone=phone, spec_id=spec_id, license_no=license_no)
-    doctor.first_name = fname
-    doctor.last_name = lname
-    doctor.email = email
-    doctor.phone = phone
-    doctor.spec_id = spec_id
-    doctor.license_no = license_no
-    doctor.availability = bool(request.form.get('availability'))
-    db.session.commit()
-    flash('The Specialty was created successfully', category='success')
-    return redirect(url_for('admin_view', doctors=doctor, specialties=specialties)) 
+
+
 
 @demo.route('/admin/delete/<int:id>')
 def delete_doc(id):
@@ -52,4 +45,4 @@ def delete_doc(id):
 
     db.session.delete(doc_del)
     db.session.commit()
-    return redirect('/admin/view')
+    return redirect('/admin/view/')

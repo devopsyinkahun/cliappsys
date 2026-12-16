@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %} Doctors  {% endblock title %}
+
+{% block nav %}
+    {% include 'navbar.html' %}
+{% endblock nav %}
+
+{% block content %}
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-grid">
+        
+        <div id="doc-list">
+          {% for d in doctors %}
+          <div id="doc1">
+            <p><span><strong>Name: </strong></span>Dr. {{d.first_name}} {{d.last_name}}</p>
+            
+            <p><span><strong>Specialty: </strong></span>{{ d.specialties.specialty}}</p>
+            
+            <p><span><strong>License No.: </strong></span>{{d.license_no}}</p>
+            {% if d.availability==True %}
+            <p><span><strong>Availaible: </strong></span>Yes</p>
+            {% else %}
+            <p><span><strong>Availaible: </strong></span>No</p>
+            {% endif %}
+          </div>
+
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    
+    
+
+
+  </main>
+
+{% endblock content %}
+
+{% block footer %}
+    {% include 'footer.html' %}
+{% endblock footer %}

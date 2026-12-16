@@ -149,6 +149,8 @@ justify-self: center;
 #doc-list{
   display: grid;
   padding-top: 20px;
+  padding-left: 10px;
+  padding-right: 10px;
   grid-template-columns: auto auto auto auto auto;
   column-gap: 5px;
 

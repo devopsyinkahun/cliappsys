@@ -3,10 +3,10 @@ from flask import render_template, request, redirect, url_for,flash
 from package.models import db, Specialty, Doctor
 
 
-@demo.route('/')
-@demo.route('/index/')
-def index():
-    return render_template('index.html')
+# @demo.route('/')
+# @demo.route('/index/')
+# def index():
+#     return render_template('index.html')
 
 @demo.route('/doctors/')
 def doctors():

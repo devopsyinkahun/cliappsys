@@ -11,18 +11,20 @@
       <div class="container hero-grid">
         <div class="hero-copy">
            <h2>Update Doctor</h2>
-          <form action="/admin_update/" method='post'>
-            <input type="text" name="firstname" placeholder="firstname"><br>
-            <input type="text" name="lastname" placeholder="lastname"><br>
-            <input type="email" name="email" placeholder="Email"><br>
-            <input type="tel" name="phone" placeholder="Phone Number"><br>
-            <select name="specs" id="specs" >
+           
+          <form action="/admin_update/{{doctor.id}}" method='post'>
+            
+            <input type="text" name="firstname" placeholder="firstname" value="{{doctor.first_name}}"><br>
+            <input type="text" name="lastname" placeholder="lastname" value="{{doctor.last_name}}"><br>
+            <input type="email" name="email" placeholder="Email" value="{{doctor.email}}"><br>
+            <input type="tel" name="phone" placeholder="Phone Number" value="{{doctor.phone}}"><br>
+            <select name="specs" id="specs" value="{{doctor.spec_id}}" >
               <option value=""disabled selected>Select a specialty</option>
               {% for s in specialties %}
               <option value="{{ s.id}}">{{ s.specialty }}</option>
               {% endfor %}
             </select><br>
-            <input type="text" name="license" placeholder="License Number"><br>
+            <input type="text" name="license" placeholder="License Number" value="{{doctor.license_no}}" ><br>
             <div>
                 <label for="availability">Available</label>
                 <input type="checkbox" id="availability" name="availability" {% if doctor.availability %}checked{% endif %}>
