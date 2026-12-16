@@ -18,3 +18,9 @@ class LoginForm(FlaskForm):
     email = email = EmailField('Email', validators=[DataRequired(), Email()])
     password = PasswordField('Password', validators=[DataRequired()])
     submit = SubmitField('Login')
+
+    pass
+
+# class LogoutForm(FlaskForm):
+#     submit = SubmitField('Log Out')
+#     pass
