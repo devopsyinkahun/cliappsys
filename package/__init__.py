@@ -6,6 +6,7 @@ from flask_wtf import CSRFProtect
 def create_app():
     from package.models import db
     from package.user import user
+    from package.doctor import doctor
 
 
     demo=Flask(__name__)
@@ -17,6 +18,7 @@ def create_app():
     csrf=CSRFProtect(demo)
 
     demo.register_blueprint(user, url_prefix='/users')
+    demo.register_blueprint(doctor, url_prefix='/doc')
 
     return demo
 
