@@ -7,6 +7,7 @@ def create_app():
     from package.models import db
     from package.user import user
     from package.doctor import doctor
+    from package.admin import admin
 
 
     demo=Flask(__name__)
@@ -19,6 +20,7 @@ def create_app():
 
     demo.register_blueprint(user, url_prefix='/users')
     demo.register_blueprint(doctor, url_prefix='/doc')
+    demo.register_blueprint(admin, url_prefix='/a')
 
     return demo
 
@@ -30,4 +32,4 @@ demo = create_app()
 
 
 
-# from package import pages_routes, admin_routes
+from package import pages_routes #admin_routes
