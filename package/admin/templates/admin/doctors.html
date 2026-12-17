@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %} Doctors  {% endblock title %}
+
+{% block nav %}
+    {% include 'navbar.html' %}
+{% endblock nav %}
+
+{% block content %}
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-line"></span> MEET YOUR CARE TEAM
+          </div>
+          <h1>People who listen.<br><em>Care that connects.</em></h1>
+          <p>Getting to know you is part of getting you well. Meet the people who make Ikeja Clinic feel a little more like home.</p>
+        </div>
+        <div class="page-hero-image">
+          <img src="{{url_for('static',filename='assets/images/dotors1.jpg')}}">
+        </div>
+      </div>
+      <div>
+        <div id="doc-list">
+          {% for d in doctors %}
+          <div id="doc1">
+            <p><span><strong>Name: </strong></span>Dr. {{d.first_name}} {{d.last_name}}</p>
+            
+            <p><span><strong>Specialty: </strong></span>{{ d.specialties.specialty}}</p>
+            
+            <p><span><strong>License No.: </strong></span>{{d.license_no}}</p>
+            {% if d.availability==True %}
+            <p><span><strong>Availaible: </strong></span>Yes</p>
+            {% else %}
+            <p><span><strong>Availaible: </strong></span>No</p>
+            {% endif %}
+          </div>
+
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    
+    
+
+
+  </main>
+
+{% endblock content %}
+
+{% block footer %}
+    {% include 'footer.html' %}
+{% endblock footer %}

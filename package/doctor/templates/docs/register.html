@@ -1,0 +1,94 @@
+{% extends 'user/base.html' %}
+{% block title %} Home {% endblock title %}
+{% block nav %}
+    {% include 'user/navbar.html' %}
+{% endblock nav %}
+
+
+{% block content %}
+      <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+            <div class="eyebrow">
+                <div style="margin: 30px auto; width: 75%; border: 2px solid gray; padding: 20px;">
+                    <form action="" method="post" class="my-5 " novalidate>
+                        {{form.csrf_token}}
+                        <div>
+                            {{form.firstname.label()}} <br>
+                            {{ form.firstname()}}
+                            <div style="color: red; font-size: 12px;">
+                                {% for error in form.firstname.errors %}
+                                    <span>{{error}}</span>
+                                {% endfor %}
+
+                            </div>
+                        </div>
+                        <div>
+                            {{form.lastname.label()}} <br>
+                            {{ form.lastname()}}
+                            <div style="color: red; font-size: 12px;">
+                                {% for error in form.lastname.errors %}
+                                    <span>{{error}}</span>
+                                {% endfor %}
+
+                            </div>
+                        </div>
+                        <div>
+                            {{form.email.label()}} <br>
+                            {{ form.email()}}
+                            <div style="color: red; font-size: 12px;">
+                                {% for error in form.email.errors %}
+                                    <span>{{error}}</span>
+                                {% endfor %}
+
+                            </div>
+                            <div>
+                            {{form.phone.label()}} <br>
+                            {{ form.phone()}}
+                            <div style="color: red; font-size: 12px;">
+                                {% for error in form.phone.errors %}
+                                    <span>{{error}}</span>
+                                {% endfor %}
+
+                            </div>
+                        </div>
+                        </div>
+                        <div>
+                            {{form.password.label()}} <br>
+                            {{ form.password()}}
+                            <div style="color: red; font-size: 12px;">
+                                {% for error in form.password.errors %}
+                                    <span>{{error}}</span>
+                                {% endfor %}
+
+                            </div>
+                        </div>
+                        <div>
+                            {{form.confirm_password.label()}} <br>
+                            {{ form.confirm_password()}}
+                        </div>
+                        <div>
+                            <br>
+                            {{ form.submit()}}
+                        </div>
+                        
+                    </form>
+        
+                </div>
+            </div>
+        </div>
+        <div >
+          <img class="page-hero-image" src="{{url_for('static',filename='assets/images/home1.jpg')}}">
+          
+        </div>
+      </div>
+    </section>
+
+    
+  </main>
+{% endblock content %}
+
+{% block footer %}
+    {% include 'user/footer.html' %}
+{% endblock footer %}

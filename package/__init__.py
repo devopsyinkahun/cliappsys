@@ -20,7 +20,7 @@ def create_app():
 
     demo.register_blueprint(user, url_prefix='/users')
     demo.register_blueprint(doctor, url_prefix='/doc')
-    demo.register_blueprint(admin, url_prefix='/a')
+    demo.register_blueprint(admin, url_prefix='/admin')
 
     return demo
 
@@ -32,4 +32,4 @@ demo = create_app()
 
 
 
-from package import pages_routes #admin_routes
+# from package import pages_routes #admin_routes

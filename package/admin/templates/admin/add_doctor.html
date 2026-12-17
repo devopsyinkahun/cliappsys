@@ -1,0 +1,46 @@
+{% extends 'admin/base.html' %}
+{% block title %} Home {% endblock title %}
+{% block nav %}
+    {% include 'admin/navbar.html' %}
+{% endblock nav %}
+
+
+{% block content %}
+      <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+           <h2>Add Doctor</h2>
+          <form action="/create_doc/" method='post'>
+            <input type="text" name="firstname" placeholder="firstname"><br>
+            <input type="text" name="lastname" placeholder="lastname"><br>
+            <input type="email" name="email" placeholder="Email"><br>
+            <input type="tel" name="phone" placeholder="Phone Number"><br>
+            <select name="specs" id="specs" >
+              <option value=""disabled selected>Select a specialty</option>
+              {% for s in specialties %}
+              <option value="{{ s.id}}">{{ s.specialty }}</option>
+              {% endfor %}
+            </select><br>
+            <input type="text" name="license" placeholder="License Number"><br>
+            
+            <button>Add</button>
+
+          </form>
+         
+         
+        </div>
+        <div >
+          <img class="page-hero-image" src="{{url_for('static',filename='assets/images/home1.jpg')}}">
+          
+        </div>
+      </div>
+    </section>
+
+    
+  </main>
+{% endblock content %}
+
+{% block footer %}
+    {% include 'admin/footer.html' %}
+{% endblock footer %}
